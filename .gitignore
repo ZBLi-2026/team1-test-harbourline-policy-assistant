@@ -4,8 +4,6 @@ __pycache__/
 *.pyc
 logs/*
 !logs/.gitkeep
-eval/results/*
-!eval/results/.gitkeep
 .streamlit/secrets.toml
 logs/
 .ipynb_checkpoints/
