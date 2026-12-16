@@ -1,13 +1,10 @@
 .env
-.venv/
-__pycache__/
-*.pyc
-logs/*
-!logs/.gitkeep
-.streamlit/secrets.toml
 logs/
-.ipynb_checkpoints/
 *.log
 *.gsheet
 *.gdoc
 *.gslides
+*.zip
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
