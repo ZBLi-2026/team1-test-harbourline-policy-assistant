@@ -1,8 +1,4 @@
-"""Calls OpenRouter's chat completions API.
-
-OpenRouter is compatible with the OpenAI API, so this module uses the
-OpenAI Python SDK with OpenRouter's base URL.
-"""
+"""Calls OpenRouter's chat completions API."""
 
 from __future__ import annotations
 
@@ -29,7 +25,7 @@ class ChatResult:
     latency_s: float
     prompt_tokens: int | None
     completion_tokens: int | None
-    cost: float | None  # in OpenRouter credits, as reported in the response
+    cost: float | None
 
 
 def get_client() -> OpenAI:
@@ -45,12 +41,7 @@ def get_client() -> OpenAI:
 
 
 def _log_call(result: ChatResult) -> None:
-    """Append metadata-only call record to logs/calls.jsonl.
-
-    Privacy & union compliance:
-    - Never logs adviser ID, username, or IP (no individual performance monitoring).
-    - Never logs question or answer text (zero risk of tenant PII in logs).
-    """
+    """Append metadata-only call record to logs/calls.jsonl (no adviser IDs, no prompt/reply text)."""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     record = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

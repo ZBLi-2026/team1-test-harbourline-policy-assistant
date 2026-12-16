@@ -7,3 +7,9 @@ logs/*
 eval/results/*
 !eval/results/.gitkeep
 .streamlit/secrets.toml
+logs/
+.ipynb_checkpoints/
+*.log
+*.gsheet
+*.gdoc
+*.gslides
