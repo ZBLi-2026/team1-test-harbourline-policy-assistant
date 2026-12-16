@@ -1,0 +1,29 @@
+"""Settings for the Harbourline Policy Assistant.
+
+Change values here rather than in the code, so that every change to the
+model or its settings is visible in one place and can go through your
+change control process.
+"""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# --- OpenRouter -------------------------------------------------------------
+
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+APP_TITLE = "Harbourline Policy Assistant (training)"
+
+# Pinned exact model IDs (never use "-latest" aliases)
+MODEL_ID = "mistralai/mistral-small-2603"
+JUDGE_MODEL_ID = "openai/gpt-6-luna"
+
+TEMPERATURE = 0.0
+MAX_TOKENS = 600
+
+# --- Files ------------------------------------------------------------------
+
+POLICY_DIR = ROOT / "data" / "policies"
+SYSTEM_PROMPT_PATH = ROOT / "prompts" / "system_prompt.md"
+LOG_DIR = ROOT / "logs"
+EVAL_DIR = ROOT / "eval"
