@@ -5,6 +5,8 @@ Designed for Harbourline's DPO requirements:
   tenancy refs, phone numbers, emails, dates of birth) before API dispatch.
 - Err on the side of caution, while allowing anonymous vulnerability or
   health details (e.g. '3-month-old baby', 'asthma', 'aged 70').
+- Known limitation: bare names without a title or cue (e.g. 'Sarah Jones called')
+  are not caught by regex alone; adviser training covers this rule.
 """
 
 from __future__ import annotations

@@ -41,7 +41,10 @@ def get_client() -> OpenAI:
 
 
 def _log_call(result: ChatResult) -> None:
-    """Append metadata-only call record to logs/calls.jsonl (no adviser IDs, no prompt/reply text)."""
+    """Append metadata-only call record to logs/calls.jsonl (no adviser IDs, no prompt/reply text).
+
+    Retention policy: delete logs/calls.jsonl no later than 30 days after the pilot ends.
+    """
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     record = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
